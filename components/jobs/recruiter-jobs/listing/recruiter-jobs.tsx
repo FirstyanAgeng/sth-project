@@ -35,29 +35,38 @@ export interface OptionItem {
 }
 
 // Technology wrapper
-interface WorkModeBlock {
+export interface WorkModeBlock {
   work_mode: OptionItem[];
 }
 
 // Skills wrapper
-interface SkillsBlock {
+export interface SkillsBlock {
   primary_skills: OptionItem[];
 }
 
-interface StatusBlock {
+export interface StatusBlock {
   status: OptionItem[];
 }
 
-interface YearsOfExperience {
+export interface YearsOfExperience {
   years_of_experience: OptionItem[];
+}
+
+export interface AssessmentsBlock {
+  assessments: OptionItem[];
 }
 
 // Final API response type
 export type FilterResponse = Array<
-  WorkModeBlock | SkillsBlock | StatusBlock | YearsOfExperience
+  | WorkModeBlock
+  | SkillsBlock
+  | StatusBlock
+  | YearsOfExperience
+  | AssessmentsBlock
 >;
 
 export default function RecruiterJobs() {
+  const ITEMS_PER_PAGE = 10;
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
@@ -185,7 +194,7 @@ export default function RecruiterJobs() {
         setIsLoading(true);
         const response = await getRecruiterJobs({
           page: currentPage,
-          pageSize: 6,
+          pageSize: ITEMS_PER_PAGE,
           query: debouncedSearchQuery.trim() || undefined,
           sortBy: "created_at",
           sortDirection: "desc",
