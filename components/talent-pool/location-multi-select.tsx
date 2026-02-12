@@ -27,6 +27,8 @@ interface LocationMultiSelectProps {
   value: string[];
   onValueChange: (locationIds: string[]) => void;
   onLocationDataUpdate?: (locationMap: Map<string, string>) => void;
+  /** Map of location id -> title from URL/parent so labels show on refresh */
+  idToTitleMap?: Map<string, string>;
   disabled?: boolean;
   className?: string;
   placeholder?: string;
@@ -36,6 +38,7 @@ export function LocationMultiSelect({
   value = [],
   onValueChange,
   onLocationDataUpdate,
+  idToTitleMap,
   disabled = false,
   className,
   placeholder = "Location",
@@ -89,7 +92,15 @@ export function LocationMultiSelect({
               title: loc.title,
             }),
           );
-          setLocations(mappedLocations);
+          // Deduplicate by title to prevent showing same location name twice
+          const seenTitles = new Set<string>();
+          const uniqueLocations = mappedLocations.filter((loc) => {
+            const titleLower = loc.title.toLowerCase();
+            if (seenTitles.has(titleLower)) return false;
+            seenTitles.add(titleLower);
+            return true;
+          });
+          setLocations(uniqueLocations);
         } else {
           setLocations([]);
         }
@@ -113,7 +124,12 @@ export function LocationMultiSelect({
         const newCache = [...prev];
         let hasNew = false;
         selectedInResults.forEach((loc) => {
-          if (!newCache.find((c) => c.id === loc.id)) {
+          if (
+            !newCache.find((c) => c.id === loc.id) &&
+            !newCache.find(
+              (c) => c.title.toLowerCase() === loc.title.toLowerCase(),
+            )
+          ) {
             newCache.push(loc);
             hasNew = true;
           }
@@ -122,6 +138,29 @@ export function LocationMultiSelect({
       });
     }
   }, [locations, value]);
+
+  // Seed cache from parent map (e.g. restored from URL on refresh) so labels show
+  useEffect(() => {
+    if (!idToTitleMap || idToTitleMap.size === 0) return;
+    const toAdd = value
+      .filter((id) => idToTitleMap.has(id))
+      .filter(
+        (id) =>
+          !selectedLocationsCache.some((c) => c.id === id) &&
+          !selectedLocationsCache.some(
+            (c) =>
+              c.title.toLowerCase() === idToTitleMap.get(id)!.toLowerCase(),
+          ),
+      )
+      .map((id) => ({
+        id,
+        value: id,
+        title: idToTitleMap.get(id)!,
+      }));
+    if (toAdd.length > 0) {
+      setSelectedLocationsCache((prev) => [...prev, ...toAdd]);
+    }
+  }, [value, idToTitleMap, selectedLocationsCache]);
 
   // Update parent with location ID -> title mapping (only when locations or cache changes)
   useEffect(() => {
@@ -145,12 +184,22 @@ export function LocationMultiSelect({
     value.includes(cached.id),
   );
 
-  const allLocations = [
-    ...selectedCachedLocations,
-    ...locations.filter(
-      (loc) => !selectedCachedLocations.find((c) => c.id === loc.id),
-    ),
-  ];
+  const allLocations = (() => {
+    const merged = [
+      ...selectedCachedLocations,
+      ...locations.filter(
+        (loc) => !selectedCachedLocations.find((c) => c.id === loc.id),
+      ),
+    ];
+    // Deduplicate by title to avoid showing same location name twice
+    const seenTitles = new Set<string>();
+    return merged.filter((loc) => {
+      const titleLower = loc.title.toLowerCase();
+      if (seenTitles.has(titleLower)) return false;
+      seenTitles.add(titleLower);
+      return true;
+    });
+  })();
 
   const handleToggle = (locationId: string) => {
     if (value.includes(locationId)) {
@@ -168,7 +217,9 @@ export function LocationMultiSelect({
       const selected =
         allLocations.find((loc) => loc.id === value[0]) ||
         selectedLocationsCache.find((loc) => loc.id === value[0]);
-      return selected?.title || placeholder;
+      const title = selected?.title || idToTitleMap?.get(value[0]);
+      if (title) return title;
+      return <span className="text-gray-500">{placeholder}</span>;
     }
     return `${value.length} locations selected`;
   };

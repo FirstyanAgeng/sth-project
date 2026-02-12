@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
+import Logo from "@/components/logo";
 
 interface QuickLinkGroup {
   title?: string;
@@ -22,7 +22,7 @@ export default function Footer({ className }: FooterProps) {
     },
     {
       links: [
-        { label: "Product Vision", href: "/techSmartHireVision" },
+        { label: "Product Vision", href: "/smarttechhire-vision" },
         { label: "Contact Us", href: "/contact" },
       ],
     },
@@ -35,7 +35,7 @@ export default function Footer({ className }: FooterProps) {
   ];
 
   const socialLinks = [
-    { icon: "mdi:linkedin", href: "https://www.linkedin.com/company/techsmarthire", label: "LinkedIn" },
+    { icon: "mdi:linkedin", href: "https://www.linkedin.com/company/smarttechhire", label: "LinkedIn" },
     { icon: "mdi:instagram", href: "https://www.instagram.com/rahulshettyacademy_qa/", label: "Instagram" },
   ];
 
@@ -53,14 +53,7 @@ export default function Footer({ className }: FooterProps) {
           <div className="flex flex-col gap-7 md:gap-10 items-start border-b md:border-b-0 md:border-r border-gray-800 pb-8 md:pb-0 md:pr-10 w-full md:w-auto">
             {/* Logo */}
             <div className="flex items-center h-9 md:h-20">
-              <Image
-                src="/darkLogo.svg"
-                alt="techSmartHire logo"
-                className="h-full w-full max-w-72"
-                width={192}
-                height={32}
-                loading="eager"
-              />
+              <Logo dark className="h-full w-full max-w-72" />
             </div>
 
             {/* Contact Details */}
@@ -88,7 +81,7 @@ export default function Footer({ className }: FooterProps) {
                   className="size-4 md:size-5 text-white shrink-0"
                 />
                 <p className="text-white text-xs md:text-sm font-normal whitespace-nowrap">
-                  info@techsmarthire.com
+                  info@smarttechhire.com
                 </p>
               </div>
             </div>
@@ -121,7 +114,7 @@ export default function Footer({ className }: FooterProps) {
         <div className="bg-gray-800 flex flex-col md:flex-row md:items-center justify-between gap-4 py-3 px-4 rounded-xl w-full">
           {/* Copyright */}
           <p className="text-gray-400 text-xs sm:text-sm font-normal whitespace-nowrap">
-            ©techSmartHire {new Date().getFullYear()}, All rights reserved.
+            ©SmartTechHire {new Date().getFullYear()}, All rights reserved.
           </p>
 
           {/* Social Media Icons */}

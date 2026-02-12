@@ -83,3 +83,8 @@ export const verifyPurchaseStatus = async () => {
   const res = await axios.get(`/recruiter/subscription/status`);
   return res.data;
 };
+
+export const cancelSubscription = async () => {
+  const res = await axios.post(`recruiter/subscription/cancelled`);
+  return res.data;
+};

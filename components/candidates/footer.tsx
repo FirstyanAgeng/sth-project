@@ -10,7 +10,7 @@ const Footer = () => {
       { label: "Pricing", href: "#pricing" },
     ],
     company: [
-      { label: "Product Vision", href: "#techSmarHireVision" },
+      { label: "Product Vision", href: "/smarttechhire-vision" },
       { label: "Careers", href: "#careers" },
       { label: "Blog", href: "#blog" },
       { label: "Contact", href: "#contact" },
@@ -116,7 +116,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-subtle">
-            © 2024 TechSmartHire. All rights reserved.
+            © 2024 SmartTechHire. All rights reserved.
           </p>
           <p className="text-sm text-subtle">
             Made with ❤️ for candidates who deserve better

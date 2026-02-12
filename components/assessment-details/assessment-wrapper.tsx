@@ -350,7 +350,7 @@ export default function AssessmentWrapper({
         amount: orderData.data.amount,
         currency: orderData.data.currency,
         order_id: orderData.data.razorpay_order_id,
-        name: "TechSmartHire",
+        name: "SmartTechHire",
         description: `${orderData.data.package_type} Package - ${orderData.data.assessment_title}`,
         prefill: {
           email: user.email,
@@ -760,10 +760,10 @@ export default function AssessmentWrapper({
                               mentorship program. For any queries, feel free to
                               contact us at{" "}
                               <a
-                                href="mailto:info@techsmarthire.com"
+                                href="mailto:info@smarttechhire.com"
                                 className="font-semibold text-amber-700 hover:underline"
                               >
-                                info@techsmarthire.com
+                                info@smarttechhire.com
                               </a>
                             </p>
                           </div>

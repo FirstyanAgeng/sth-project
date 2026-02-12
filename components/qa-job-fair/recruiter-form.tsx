@@ -184,10 +184,10 @@ const RecruiterForm: React.FC<RecruiterFormProps> = () => {
             <p className="text-slate-600">
               Email us at{" "}
               <a
-                href="mailto:info@techsmarthire.com"
+                href="mailto:info@smarttechhire.com"
                 className="text-emerald-600 hover:underline font-medium"
               >
-                info@techsmarthire.com
+                info@smarttechhire.com
               </a>
             </p>
           </div>

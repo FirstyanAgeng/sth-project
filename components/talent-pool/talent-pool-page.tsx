@@ -67,6 +67,8 @@ const mapCandidateToTalentCard = (
     assessments: candidate.assessments_taken, // Pass full assessment details
     about: candidate.bio || "",
     isFavorite,
+    profile_skills: candidate.profile_skills || [],
+    internal_id: candidate.internal_id || "",
   };
 };
 
@@ -129,12 +131,25 @@ export default function TalentPoolPage() {
     Omit<TalentCardProps, "isSelected" | "onSelect" | "onToggleFavorite">[]
   >([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [totalPages, setTotalPages] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [filterGroups, setFilterGroups] = useState<FilterGroup[]>([]);
   const [locationIdToTitleMap, setLocationIdToTitleMap] = useState<
     Map<string, string>
-  >(new Map());
+  >(() => {
+    const labelsParam = searchParams.get("locationLabels");
+    if (!labelsParam) return new Map();
+    try {
+      const obj = JSON.parse(decodeURIComponent(labelsParam)) as Record<
+        string,
+        string
+      >;
+      return new Map(Object.entries(obj));
+    } catch {
+      return new Map();
+    }
+  });
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isInitialMount = useRef(true);
 
@@ -169,10 +184,18 @@ export default function TalentPoolPage() {
             // Location filter
             {
               title: "Location",
-              items: response.data.location.map((loc) => ({
-                id: loc.value.toString(),
-                value: loc.title,
-              })),
+              items: response.data.location
+                .map((loc) => ({
+                  id: loc.value.toString(),
+                  value: loc.title,
+                }))
+                .filter(
+                  (item, index, self) =>
+                    index ===
+                    self.findIndex(
+                      (t) => t.value.toLowerCase() === item.value.toLowerCase(),
+                    ),
+                ),
             },
             // Favorite Talent filter (client-side only)
             {
@@ -378,6 +401,18 @@ export default function TalentPoolPage() {
         "filters",
         encodeURIComponent(JSON.stringify(selectedFilters)),
       );
+      // Persist location id -> title so location is restored on refresh
+      const locationLabelsObj: Record<string, string> = {};
+      selectedFilters.forEach((id) => {
+        const title = locationIdToTitleMap.get(id);
+        if (title) locationLabelsObj[id] = title;
+      });
+      if (Object.keys(locationLabelsObj).length > 0) {
+        params.set(
+          "locationLabels",
+          encodeURIComponent(JSON.stringify(locationLabelsObj)),
+        );
+      }
     }
     if (sortBy !== "score" || sortDirection !== "desc") {
       params.set("sortBy", sortBy);
@@ -395,6 +430,7 @@ export default function TalentPoolPage() {
     selectedFilters,
     sortBy,
     sortDirection,
+    locationIdToTitleMap,
     router,
   ]);
 
@@ -423,6 +459,13 @@ export default function TalentPoolPage() {
 
   // Fetch talent pool data
   useEffect(() => {
+    // When URL has filters, wait for filter options to load so skill/technology etc. are sent to API
+    const hasFiltersFromUrl = selectedFilters.length > 0;
+    const filterOptionsLoaded = filterGroups.length > 0;
+    if (hasFiltersFromUrl && !filterOptionsLoaded) {
+      return;
+    }
+
     const fetchTalentPool = async () => {
       setIsLoading(true);
       try {
@@ -479,6 +522,7 @@ export default function TalentPoolPage() {
         setTotalCount(0);
       } finally {
         setIsLoading(false);
+        setIsInitialLoading(false);
       }
     };
 
@@ -489,6 +533,7 @@ export default function TalentPoolPage() {
     selectedFilters,
     sortBy,
     sortDirection,
+    filterGroups,
   ]);
 
   // Update talents when favoriteTalents changes (without re-fetching)
@@ -534,6 +579,11 @@ export default function TalentPoolPage() {
 
     return matchesOtherFilters;
   });
+
+  const handleFilterChange = (filters: string[]) => {
+    setSelectedFilters(filters);
+    setCurrentPage(1);
+  };
 
   const handleRefreshFilters = () => {
     setSelectedFilters([]);
@@ -626,7 +676,7 @@ export default function TalentPoolPage() {
 
   return (
     <>
-      <Loader show={isLoading} />
+      <Loader show={isLoading && isInitialLoading} />
       {/* Beta Banner */}
       <div className="mb-6">
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
@@ -656,7 +706,7 @@ export default function TalentPoolPage() {
           <TalentFilterSidebar
             groups={filterGroups}
             selectedFilters={selectedFilters}
-            onFilterChange={setSelectedFilters}
+            onFilterChange={handleFilterChange}
             onRefresh={handleRefreshFilters}
             onLocationDataUpdate={handleLocationDataUpdate}
             locationIdToTitleMap={locationIdToTitleMap}
@@ -733,7 +783,7 @@ export default function TalentPoolPage() {
               <TalentFilterSheet
                 groups={filterGroups}
                 selectedFilters={selectedFilters}
-                onFilterChange={setSelectedFilters}
+                onFilterChange={handleFilterChange}
                 onRefresh={handleRefreshFilters}
                 onLocationDataUpdate={handleLocationDataUpdate}
                 locationIdToTitleMap={locationIdToTitleMap}
@@ -786,6 +836,8 @@ export default function TalentPoolPage() {
                 onSelect={() => toggleTalentSelection(talent.id)}
                 isFavorite={favoriteTalents.includes(talent.id)}
                 onToggleFavorite={() => toggleFavorite(talent.id)}
+                profile_skills={talent.profile_skills}
+                internal_id={talent.internal_id}
               />
             ))}
             {!isLoading && filteredTalents.length === 0 && (
@@ -811,7 +863,10 @@ export default function TalentPoolPage() {
               <AssessmentPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onPageChange={setCurrentPage}
+                onPageChange={(page) => {
+                  setCurrentPage(page);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
               />
             </div>
           )}

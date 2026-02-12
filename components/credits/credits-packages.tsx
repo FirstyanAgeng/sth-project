@@ -12,6 +12,10 @@ import {
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import { getCookie, setCookie } from "cookies-next/client";
+import { Loader } from "@/components/ui/loader";
+import Link from "next/link";
+import { Icon } from "@iconify/react";
+import CancelSubscription from "./cancel-subscription";
 
 interface CreditPackage {
   tier: string;
@@ -48,18 +52,20 @@ const openRazorpayCheckout = ({
   orderData,
   user,
   onSuccess,
+  setLoading,
 }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   orderData: any;
   user: { email: string; phone?: string };
   onSuccess: () => void;
+  setLoading?: (loading: boolean) => void;
 }) => {
   const options = {
     key: orderData.data.razorpay_key_id,
     amount: orderData.data.amount,
     currency: orderData.data.currency,
     order_id: orderData.data.razorpay_order_id,
-    name: "TechSmartHire",
+    name: "SmartTechHire",
     description: `${orderData.data.package_type} Package - ${orderData.data.assessment_title}`,
     prefill: {
       email: user.email,
@@ -70,19 +76,30 @@ const openRazorpayCheckout = ({
     },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     handler: async (response: any) => {
-      await verifyCreditPurchase({
-        razorpay_order_id: response.razorpay_order_id,
-        razorpay_payment_id: response.razorpay_payment_id,
-        razorpay_signature: response.razorpay_signature,
-      }).then((res) => {
+      try {
+        setLoading?.(true);
+        const res = await verifyCreditPurchase({
+          razorpay_order_id: response.razorpay_order_id,
+          razorpay_payment_id: response.razorpay_payment_id,
+          razorpay_signature: response.razorpay_signature,
+        });
+
         if (res.success) {
           setTimeout(() => {
             window.location.reload();
           }, 1000);
+        } else {
+          toast.error(res.message || "Payment verification failed");
         }
-      });
-
-      onSuccess();
+      } catch (error) {
+        toast.error(
+          (error as { response?: { data?: { message?: string } } })?.response
+            ?.data?.message || "Payment verification failed"
+        );
+      } finally {
+        setLoading?.(false);
+        onSuccess();
+      }
     },
     modal: {
       ondismiss: () => {
@@ -103,7 +120,11 @@ export default function CreditsPackages() {
   const [currentPlan, setCurrentPlan] = useState<CurrentPlanResponse | null>(
     null
   );
+  const [subscriptionStatus, setSubscriptionStatus] = useState<
+    "ACTIVE" | "INACTIVE" | "CANCELLED" | null
+  >(null);
   const [isFreePlanUsed, setIsFreePlanUsed] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const profileCookie = getCookie("profile_data");
   const profileData = profileCookie
@@ -174,29 +195,45 @@ export default function CreditsPackages() {
 
   useEffect(() => {
     const fetchCurrentPlan = async () => {
-      await getCurrentPlan().then((res) => {
+      try {
+        setIsLoading(true);
+        const res = await getCurrentPlan();
         setCurrentPlan(res?.data?.plan_details || null);
+        setSubscriptionStatus(res?.data?.subscription_status ?? null);
         setIsFreePlanUsed(res?.data?.free_credits_used || false);
         setCookie("current_plan", JSON.stringify(res?.data || null));
-      });
+      } catch (error) {
+        toast.error(
+          (error as { response?: { data?: { message?: string } } })?.response
+            ?.data?.message || "Failed to fetch current plan"
+        );
+      } finally {
+        setIsLoading(false);
+      }
     };
-    fetchCurrentPlan();
+    void fetchCurrentPlan();
   }, []);
 
   const handlePurchase = async (
     packageType: "TIER_1" | "TIER_2" | "TIER_3"
   ) => {
-    const orderData = await initiateCreditPurchase({
-      packageType,
-    });
+    try {
+      setIsLoading(true);
+      const orderData = await initiateCreditPurchase({
+        packageType,
+      });
 
-    if (orderData.success) {
+      if (!orderData.success) {
+        toast.error(orderData.message || "Failed to initiate purchase");
+        return;
+      }
+
       if (packageType === "TIER_2") {
         const options = {
           key: orderData.data.razorpay_key_id,
           subscription_id: orderData.data.razorpay_subscription_id,
           order_id: orderData.data.razorpay_order_id,
-          name: "TechSmartHire",
+          name: "SmartTechHire",
           prefill: {
             email: user.email,
             contact: user.phone,
@@ -209,7 +246,7 @@ export default function CreditsPackages() {
 
         // Poll every 5 seconds until subscription is successful or after 1 min timeout
         const pollInterval = 5000; // 5 seconds
-        const maxAttempts = 12; // 1 min (12 * 5s = 60s)
+        const maxAttempts = 144; // 12 min (144 * 5s = 720s)
         let attempt = 0;
 
         const pollStatus = async () => {
@@ -227,15 +264,21 @@ export default function CreditsPackages() {
         };
 
         const poll = async () => {
-          while (attempt < maxAttempts) {
-            const success = await pollStatus();
-            if (success) break;
+          try {
+            while (attempt < maxAttempts) {
+              const success = await pollStatus();
+              if (success) break;
 
-            attempt++;
-            await new Promise((resolve) => setTimeout(resolve, pollInterval));
+              attempt++;
+              await new Promise((resolve) => setTimeout(resolve, pollInterval));
+            }
+
+            if (attempt === maxAttempts) {
+              toast.error("Payment verification timeout");
+            }
+          } finally {
+            setIsLoading(false);
           }
-          // Optionally show a timeout/failure toast here if necessary
-          // if (attempt === maxAttempts) toast.error("Payment verification timeout");
         };
 
         void poll();
@@ -250,91 +293,123 @@ export default function CreditsPackages() {
           onSuccess: () => {
             toast.success("Assessment purchased successfully 🎉");
           },
+          setLoading: setIsLoading,
         });
+      }
+    } catch (error) {
+      toast.error(
+        (error as { response?: { data?: { message?: string } } })?.response
+          ?.data?.message || "Failed to initiate purchase"
+      );
+    } finally {
+      if (packageType !== "TIER_2") {
+        setIsLoading(false);
       }
     }
   };
 
   return (
-    <div className="flex gap-4 mt-4 overflow-x-auto">
-      {creditPackages.map((card: CreditPackage) => (
-        <div
-          key={card.tier}
-          className={cn(
-            "min-w-80 max-w-80 border p-3 rounded-xl h-130 flex flex-col justify-between bg-white",
-            currentPlan?.plan_type === card?.packageType &&
-              card.packageType !== "TIER_1" &&
-              "border-primary-500"
-          )}
-        >
-          <div>
-            <Badge className="bg-gray-100 text-gray-700">{card.tier}</Badge>
+    <>
+      <Loader show={isLoading} />
+      <div className="flex gap-4 mt-4 overflow-x-auto">
+        {creditPackages.map((card: CreditPackage) => (
+          <div
+            key={card.tier}
+            className={cn(
+              "min-w-80 max-w-80 border p-3 rounded-xl h-130 flex flex-col justify-between bg-white",
+              currentPlan?.plan_type === card?.packageType &&
+                card.packageType !== "TIER_1" &&
+                subscriptionStatus === "ACTIVE" &&
+                "border-primary-500"
+            )}
+          >
+            <div>
+              <Badge className="bg-gray-100 text-gray-700">{card.tier}</Badge>
 
-            <h4
-              className="text-lg font-bold mt-2"
-              style={{
-                background:
-                  " linear-gradient(180deg, var(--primary-500, #5245E5) 0%, var(--secondary-500, #9134EA) 100%)",
-                backgroundClip: "text",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              {card.title}
-            </h4>
-            <p className="text-sm text-gray-500 mt-2 text-[10px]">
-              {card.description}
-            </p>
+              <h4
+                className="text-lg font-bold mt-2"
+                style={{
+                  background:
+                    " linear-gradient(180deg, var(--primary-500, #5245E5) 0%, var(--secondary-500, #9134EA) 100%)",
+                  backgroundClip: "text",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                {card.title}
+              </h4>
+              <p className="text-sm text-gray-500 mt-2 text-[10px]">
+                {card.description}
+              </p>
 
-            <div
-              className="mt-2"
-              dangerouslySetInnerHTML={{ __html: sanitizeHtml(card.price) }}
-            />
+              <div
+                className="mt-2"
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(card.price) }}
+              />
 
-            <hr className="my-4 border-gray-200" />
+              <hr className="my-4 border-gray-200" />
 
-            <ul className="list-disc list-outside text-gray-600 px-2 mt-2 marker:text-primary-100 pl-4">
-              {card.points.map((point: string, index: number) => (
-                <li key={index} className="text-xs text-gray-600 font-medium">
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            {card.benefits && (
-              <ul className="text-gray-600 px-2 mt-2 pl-4 flex flex-col gap-1">
-                {card.benefits.map((benefit: string, index: number) => (
-                  <li
-                    key={index}
-                    className="text-xs text-gray-600 font-medium flex items-start gap-1"
-                  >
-                    <span
-                      className="mt-1"
-                      dangerouslySetInnerHTML={{ __html: marker }}
-                    />
-                    <span>{benefit}</span>
+              <ul className="list-disc list-outside text-gray-600 px-2 mt-2 marker:text-primary-100 pl-4">
+                {card.points.map((point: string, index: number) => (
+                  <li key={index} className="text-xs text-gray-600 font-medium">
+                    {point}
                   </li>
                 ))}
               </ul>
-              // </ul>
+
+              {card.benefits && (
+                <ul className="text-gray-600 px-2 mt-2 pl-4 flex flex-col gap-1">
+                  {card.benefits.map((benefit: string, index: number) => (
+                    <li
+                      key={index}
+                      className="text-xs text-gray-600 font-medium flex items-start gap-1"
+                    >
+                      <span
+                        className="mt-1"
+                        dangerouslySetInnerHTML={{ __html: marker }}
+                      />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {subscriptionStatus === "ACTIVE" &&
+            card.packageType === currentPlan?.plan_type &&
+            card.packageType !== "TIER_1" ? (
+              <CancelSubscription />
+            ) : subscriptionStatus === "INACTIVE" &&
+              card.packageType === currentPlan?.plan_type ? (
+              <div className="flex flex-col gap-2">
+                <Button variant="outline" asChild>
+                  <Link
+                    href="/contact"
+                    className="flex items-center justify-center gap-1"
+                  >
+                    Contact Admin
+                    <Icon icon="mdi:arrow-top-right" className="size-4" />
+                  </Link>
+                </Button>
+                <CancelSubscription />
+              </div>
+            ) : (
+              <Button
+                variant="secondary"
+                onClick={() => handlePurchase(card.packageType)}
+                disabled={
+                  (currentPlan?.plan_type === card?.packageType &&
+                    card.packageType !== "TIER_1" &&
+                    subscriptionStatus === "ACTIVE") ||
+                  card.packageType === "TIER_3"
+                }
+              >
+                {card.buttonText}
+              </Button>
             )}
           </div>
-
-          <Button
-            variant="secondary"
-            onClick={() => handlePurchase(card.packageType)}
-            disabled={
-              (currentPlan?.plan_type === card?.packageType &&
-                card.packageType !== "TIER_1") ||
-              card.packageType === "TIER_3"
-            }
-          >
-            {currentPlan?.plan_type === card?.packageType
-              ? "Current Plan"
-              : card.buttonText}
-          </Button>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </>
   );
 }

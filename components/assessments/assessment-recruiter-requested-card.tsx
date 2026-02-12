@@ -96,7 +96,7 @@ export default function AssessmentRecruiterRequestedCard({
                 {(assessmentCreationPreference === "Recruiter Create" &&
                   "Recruiter will create their own questions") ||
                   (assessmentCreationPreference === "Collaborate" &&
-                    "Collaborate with TechSmartHire for creation") ||
+                    "Collaborate with SmartTechHire for creation") ||
                   "-"}
               </p>
             </div>

@@ -23,6 +23,7 @@ import { getCandidateProfile, getRecruiterProfile } from "@/api/profile";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent } from "./ui/dialog";
 import Image from "next/image";
+import Logo from "@/components/logo";
 import NotificationPopover from "./notifications/notification-dialog";
 import { PopoverTrigger } from "./ui/popover";
 import { useNotification } from "./providers/notification-provider";
@@ -183,13 +184,7 @@ export default function Header() {
         <div className="max-container mx-auto flex items-center justify-between px-4 md:px-6 h-16 w-full">
           {/* Logo */}
           <Link href="/" className="flex items-center h-8 cursor-pointer">
-            <Image
-              src="/Logo.svg"
-              alt="techSmartHire logo"
-              className="h-full w-28 md:w-36"
-              width={120}
-              height={40}
-            />
+            <Logo className="h-full w-28 md:w-36" />
           </Link>
 
           {/* Desktop Navigation - Hidden on mobile */}

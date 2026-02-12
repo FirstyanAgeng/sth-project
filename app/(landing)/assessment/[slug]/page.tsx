@@ -64,7 +64,7 @@ export async function generateMetadata({
       title: seoTitle,
       description: seoDescription,
       url: url,
-      siteName: "TechSmartHire",
+      siteName: "SmartTechHire",
       locale: "en_US",
       type: "website",
       images: [

@@ -69,6 +69,7 @@ export default function TalentFilters({
                         group.items.some((item) => item.id === filterId) ||
                         locationIdToTitleMap?.has(filterId),
                     )}
+                    idToTitleMap={locationIdToTitleMap}
                     onValueChange={(locationIds) => {
                       // Remove all location filters first (both from group.items and dynamically searched)
                       const otherFilters = selectedFilters.filter(

@@ -204,6 +204,8 @@ export default function RecruiterDashboard() {
       assessments: candidate.assessments_taken || [],
       about: candidate.bio || "",
       isFavorite: candidate.is_favorite || false,
+      profile_skills: candidate.profile_skills || [],
+      internal_id: candidate.internal_id || "",
     };
   };
 
@@ -447,10 +449,10 @@ export default function RecruiterDashboard() {
                 </div>
                 <div className="text-center">
                   <p className="font-semibold text-base text-black mb-1">
-                    Looks like you haven't posted a job yet.
+                    Looks like you haven&apos;t posted a job yet.
                   </p>
                   <p className="font-semibold text-base text-black">
-                    Great talent is waiting. Let's get started!
+                    Great talent is waiting. Let&apos;s get started!
                   </p>
                 </div>
                 <Button
@@ -498,7 +500,7 @@ export default function RecruiterDashboard() {
                 </div>
                 <div className="text-center">
                   <p className="font-semibold text-base text-black mb-1">
-                    You haven't bookmarked any profiles yet.
+                    You haven&apos;t bookmarked any profiles yet.
                   </p>
                   <p className="font-semibold text-base text-black">
                     Checkout Talent Pool and bookmark your favourites to reach
@@ -536,6 +538,8 @@ export default function RecruiterDashboard() {
                     onToggleFavorite={() =>
                       handleToggleFavorite(talent.id, talent.isFavorite)
                     }
+                    profile_skills={talent.profile_skills || []}
+                    internal_id={talent.internal_id || ""}
                   />
                 ))}
               </div>
@@ -620,7 +624,7 @@ export default function RecruiterDashboard() {
                 </div>
                 <div className="text-center">
                   <p className="font-semibold text-base text-black mb-1">
-                    You haven't taken any Requested assessments yet.
+                    You haven&apos;t taken any Requested assessments yet.
                   </p>
                   <p className="font-semibold text-base text-black">
                     Assessments help recruiters discover and shortlist your

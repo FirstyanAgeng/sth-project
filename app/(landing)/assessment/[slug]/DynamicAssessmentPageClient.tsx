@@ -676,7 +676,7 @@ export default function DynamicAssessmentPageClient({
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
               Everything you need to know about getting hired and hiring for
-              full-time and freelancing roles on TechSmartHire.
+              full-time and freelancing roles on SmartTechHire.
             </p>
           </div>
 
@@ -843,10 +843,10 @@ export default function DynamicAssessmentPageClient({
             Questions about the assessment process? Contact us at
           </p>
           <a
-            href="mailto:info@techsmarthire.com"
+            href="mailto:info@smarttechhire.com"
             className="text-blue-400 hover:text-blue-300 font-semibold"
           >
-            info@techsmarthire.com
+            info@smarttechhire.com
           </a>
         </div>
       </footer>

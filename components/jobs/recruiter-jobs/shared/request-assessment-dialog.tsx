@@ -159,7 +159,7 @@ export default function RequestAssessmentDialog({
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="collaborate" id="collaborate" />
                 <Label htmlFor="collaborate">
-                  Collaborate with TechSmartHire for creation
+                  Collaborate with SmartTechHire for creation
                 </Label>
               </div>
             </RadioGroup>

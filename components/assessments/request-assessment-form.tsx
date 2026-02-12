@@ -300,7 +300,7 @@ export default function RequestAssessmentForm() {
                         htmlFor="preference-collaborate"
                         className="text-sm font-normal text-gray-800 cursor-pointer"
                       >
-                        Collaborate with TechSmartHire for creation
+                        Collaborate with SmartTechHire for creation
                       </Label>
                     </div>
                   </RadioGroup>

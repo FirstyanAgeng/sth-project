@@ -6,7 +6,9 @@ export default function CreditsPage() {
   return (
     <>
       <div className="flex flex-col md:flex-row gap-6 pb-6">
-        <CreditsOverview />
+        <div className="flex flex-col gap-4 min-w-80 max-w-80!">
+          <CreditsOverview />
+        </div>
 
         <div className="w-full overflow-x-hidden">
           <h2

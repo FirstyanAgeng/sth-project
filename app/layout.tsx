@@ -17,12 +17,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "techSmartHire – Skill-Based QA Hiring Platform",
-    template: "%s | techSmartHire",
+    default: "SmartTechHire – Skill-Based QA Hiring Platform",
+    template: "%s | SmartTechHire",
   },
   description:
-    "techSmartHire is a skill-first hiring platform for QA roles. Get early access to role-based assessments, pre-vetted candidates, and faster hiring through our beta program",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL as string),
+    "SmartTechHire is a skill-first hiring platform for QA roles. Get early access to role-based assessments, pre-vetted candidates, and faster hiring through our beta program",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  ),
   keywords: [
     "QA Hiring",
     "Quality Assurance Jobs",
@@ -31,9 +33,9 @@ export const metadata: Metadata = {
     "QA Assessment",
     "Beta Access",
   ],
-  authors: [{ name: "techSmartHire Team" }],
-  creator: "techSmartHire",
-  publisher: "techSmartHire",
+  authors: [{ name: "SmartTechHire Team" }],
+  creator: "SmartTechHire",
+  publisher: "SmartTechHire",
   robots: {
     index: true,
     follow: true,
