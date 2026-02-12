@@ -162,7 +162,7 @@ export default function PaymentCards({
         amount: orderData.data.amount,
         currency: orderData.data.currency,
         order_id: orderData.data.razorpay_order_id,
-        name: "TechSmartHire",
+        name: "SmartTechHire",
         description: `${orderData.data.package_type} Package - ${orderData.data.assessment_title}`,
         prefill: {
           email: user.email,
@@ -226,7 +226,7 @@ export default function PaymentCards({
 
   const premiumPackageIncludedItems = [
     "One free retake (question set varies) after period. Best Score chosen.",
-    "Skilled Certification issued under the TSH (TechSmartHire) brand — valid for 1 year",
+    "Skilled Certification issued under the TSH (SmartTechHire) brand — valid for 1 year",
     "Personal QR Code to verify certification on our secure cloud servers",
     "Detailed private analysis of your performance with improvement areas",
   ];

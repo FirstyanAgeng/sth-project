@@ -88,7 +88,7 @@ export default function ProfileOnboardingWrapper({
         {/* Welcome Message */}
         <div className="bg-white border border-gray-200 rounded-2xl p-6 mb-6">
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
-            Welcome to TechSmartHire! 👋
+            Welcome to SmartTechHire! 👋
           </h1>
           <p className="text-sm text-gray-600 mb-4">
             Complete your profile to unlock the dashboard and start exploring

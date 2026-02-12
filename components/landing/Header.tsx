@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "@/components/logo";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import jobFairConfig from "@/app/(landing)/qa-job-fair/config.json";
@@ -65,12 +65,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/Logo.svg"
-              alt="techSmartHire Logo"
-              width={150}
-              height={150}
-            />
+            <Logo className="h-8 w-auto max-w-[150px]" />
           </Link>
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">

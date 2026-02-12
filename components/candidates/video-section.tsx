@@ -9,7 +9,7 @@ const VideoSection = () => {
       title={
         <span className="inline-flex items-center gap-3">
           <Play className="w-8 h-8 text-primary" fill="currentColor" />
-          See How Candidates Get Hired on TechSmartHire
+          See How Candidates Get Hired on SmartTechHire
         </span>
       }
       subtitle="Watch a 60-second overview of the candidate journey"

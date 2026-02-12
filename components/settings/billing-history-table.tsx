@@ -47,6 +47,7 @@ export default function BillingHistoryTable() {
                   <th className="py-2">Date</th>
                   <th className="py-2">Plan Name</th>
                   <th className="py-2">Amount</th>
+                  <th className="py-2">Status</th>
                   <th className="py-2 text-right">Action</th>
                 </tr>
               </thead>
@@ -57,6 +58,7 @@ export default function BillingHistoryTable() {
                       created_at: string;
                       plan_name: string;
                       amount: string;
+                      status: string;
                     },
                     index: number
                   ) => (
@@ -69,6 +71,7 @@ export default function BillingHistoryTable() {
                       </td>
                       <td className="py-2">{history.plan_name}</td>
                       <td className="py-2">₹{history.amount}</td>
+                      <td className="py-2">{history.status}</td>
                       <td className="py-2 text-right">
                         <Button
                           type="button"

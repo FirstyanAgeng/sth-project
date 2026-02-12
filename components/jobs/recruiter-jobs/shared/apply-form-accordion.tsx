@@ -34,7 +34,7 @@ interface CustomField {
 
 export default function ApplyFormAccordion({ form }: ApplyFormAccordionProps) {
   const [customFields, setCustomFields] = useState<CustomField[]>(
-    form.getValues("apply_form_fields") || [],
+    form.getValues("apply_form_fields") || []
   );
   const [newFieldTitle, setNewFieldTitle] = useState("");
   const [newFieldType, setNewFieldType] = useState("text");
@@ -101,7 +101,7 @@ export default function ApplyFormAccordion({ form }: ApplyFormAccordionProps) {
                     {[
                       "Current Company",
                       "Notice Period",
-                      "Expected CTC",
+                      "Current CTC",
                       "Visa status",
                       "About yourself",
                     ].map((label) => (

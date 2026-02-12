@@ -120,14 +120,14 @@ export default function ApplicantCard({
       .then((response) => {
         if (response.success) {
           toast.success(
-            response.message || "Applicant thumbs down successfully",
+            response.message || "Applicant thumbs down successfully"
           );
         }
         window.location.reload();
       })
       .catch((error) => {
         toast.error(
-          error.response.data.message || "Failed to thumbs down applicant",
+          error.response.data.message || "Failed to thumbs down applicant"
         );
       });
   };
@@ -140,14 +140,14 @@ export default function ApplicantCard({
       .then((response) => {
         if (response.success) {
           toast.success(
-            response.message || "Applicant thumbs down successfully",
+            response.message || "Applicant thumbs down successfully"
           );
           window.location.reload();
         }
       })
       .catch((error) => {
         toast.error(
-          error.response.data.message || "Failed to thumbs down applicant",
+          error.response.data.message || "Failed to thumbs down applicant"
         );
       });
   };
@@ -169,7 +169,7 @@ export default function ApplicantCard({
       })
       .catch((error) => {
         toast.error(
-          error.response.data.message || "Failed to handshake applicant",
+          error.response.data.message || "Failed to handshake applicant"
         );
       });
   };
@@ -228,8 +228,8 @@ export default function ApplicantCard({
                 {additionalDetailsStatus === "REQUESTED"
                   ? "Pending Additional Details"
                   : additionalDetailsStatus === "SUBMITTED"
-                    ? "View Additional Details"
-                    : "Additional Details"}
+                  ? "View Additional Details"
+                  : "Request Additional Details"}
               </Button>
             )}
 
@@ -282,8 +282,8 @@ export default function ApplicantCard({
                     {additionalDetailsStatus === "REQUESTED"
                       ? "Pending Additional Details"
                       : additionalDetailsStatus === "SUBMITTED"
-                        ? "View Additional Details"
-                        : "Additional Details"}
+                      ? "View Additional Details"
+                      : "Request Additional Details"}
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem

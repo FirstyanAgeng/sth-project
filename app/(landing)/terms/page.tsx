@@ -30,7 +30,7 @@ export default function TermsAndConditions() {
               1. Acceptance of Terms
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              By accessing and using TechSmartHire's platform, you acknowledge that you have read, understood, and agree to be bound by these Terms & Conditions. If you do not agree with any part of these terms, please do not use our services.
+              By accessing and using SmartTechHire's platform, you acknowledge that you have read, understood, and agree to be bound by these Terms & Conditions. If you do not agree with any part of these terms, please do not use our services.
             </p>
           </section>
 
@@ -40,7 +40,7 @@ export default function TermsAndConditions() {
               2. Services Overview
             </h2>
             <p className="text-gray-700 leading-relaxed mb-3">
-              TechSmartHire provides a comprehensive platform for:
+              SmartTechHire provides a comprehensive platform for:
             </p>
             <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
               <li>Technical skill assessments and certifications</li>
@@ -73,7 +73,7 @@ export default function TermsAndConditions() {
               4. Assessment Packages & Payments
             </h2>
             <p className="text-gray-700 leading-relaxed mb-3">
-              TechSmartHire offers various assessment packages (Basic, Premium, Platinum). By purchasing a package:
+              SmartTechHire offers various assessment packages (Basic, Premium, Platinum). By purchasing a package:
             </p>
             <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
               <li>You agree to pay the specified fees for the selected package</li>
@@ -112,7 +112,7 @@ export default function TermsAndConditions() {
               6. Intellectual Property
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              All content on the TechSmartHire platform, including but not limited to assessment questions, logos, text, graphics, and software, is the property of TechSmartHire and is protected by intellectual property laws. You may not reproduce, distribute, or create derivative works without our explicit written permission.
+              All content on the SmartTechHire platform, including but not limited to assessment questions, logos, text, graphics, and software, is the property of SmartTechHire and is protected by intellectual property laws. You may not reproduce, distribute, or create derivative works without our explicit written permission.
             </p>
           </section>
 
@@ -132,7 +132,7 @@ export default function TermsAndConditions() {
               8. Limitation of Liability
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              TechSmartHire provides services "as is" without warranties of any kind. We are not liable for any indirect, incidental, or consequential damages arising from your use of our platform. Our total liability shall not exceed the amount you paid for the services in question.
+              SmartTechHire provides services "as is" without warranties of any kind. We are not liable for any indirect, incidental, or consequential damages arising from your use of our platform. Our total liability shall not exceed the amount you paid for the services in question.
             </p>
           </section>
 
@@ -167,7 +167,7 @@ export default function TermsAndConditions() {
             <div className="space-y-2 text-gray-700">
               <p className="flex items-center gap-2">
                 <Icon icon="mdi:email-outline" className="w-5 h-5 text-primary-600" />
-                <span>info@techsmarthire.com</span>
+                <span>info@smarttechhire.com</span>
               </p>
               <p className="flex items-start gap-2">
                 <Icon icon="mdi:map-marker-outline" className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />

@@ -33,6 +33,11 @@ export interface TalentCardProps {
   onSelect?: (checked: boolean) => void;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
+  profile_skills: {
+    skill_id: number;
+    skill_name: string;
+  }[];
+  internal_id: string;
 }
 
 export default function TalentCard({
@@ -53,6 +58,8 @@ export default function TalentCard({
   onSelect,
   isFavorite,
   onToggleFavorite,
+  profile_skills,
+  internal_id,
 }: TalentCardProps) {
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteMode, setInviteMode] = useState<InviteMode>("job");
@@ -88,7 +95,7 @@ export default function TalentCard({
                 {expertise}
               </h1>
               <p className="text-left text-gray-600 text-xs font-normal font-sans uppercase">
-                ID: {id?.substring(0, 4)}
+                ID: {internal_id ? internal_id : "-"}
               </p>
             </div>
           </div>
@@ -106,7 +113,7 @@ export default function TalentCard({
                 }
                 className={cn(
                   "w-4.5 h-4.5",
-                  isFavorite ? "text-primary-500" : "text-primary-500",
+                  isFavorite ? "text-primary-500" : "text-primary-500"
                 )}
               />
             </Button>
@@ -140,7 +147,7 @@ export default function TalentCard({
               icon={isFavorite ? "mdi:cards-heart" : "mdi:cards-heart-outline"}
               className={cn(
                 "w-4.5 h-4.5",
-                isFavorite ? "text-primary-500" : "text-primary-500",
+                isFavorite ? "text-primary-500" : "text-primary-500"
               )}
             />
           </Button>
@@ -180,12 +187,20 @@ export default function TalentCard({
                 </span>
               </TalentScoreSheet>
               <div className="flex items-center gap-2">
-                <span className="text-primary-500 text-lg font-semibold font-sans">
-                  {totalScore}%
-                </span>
-                <span className="text-gray-600 text-sm font-medium font-sans">
-                  - {getScoreInterpretation(totalScore)}
-                </span>
+                {assessments && assessments?.length > 0 ? (
+                  <>
+                    <span className="text-primary-500 text-lg font-semibold font-sans">
+                      {totalScore}%
+                    </span>
+                    <span className="text-gray-600 text-sm font-medium font-sans">
+                      - {getScoreInterpretation(totalScore)}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-gray-500 text-sm font-sans">
+                    Yet to be assessed
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -227,6 +242,52 @@ export default function TalentCard({
                             className="text-xs text-gray-700 capitalize"
                           >
                             • {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              )}
+            </div>
+          </div>
+          <div className="w-full flex flex-col items-start gap-2">
+            <span className="text-gray-900 text-xs font-medium font-sans">
+              Profile Skills
+            </span>
+            <div className="flex w-full flex-wrap gap-2 content-center items-center">
+              {profile_skills.length > 0 ? (
+                profile_skills.slice(0, 3).map((skill, index) => (
+                  <div
+                    key={index}
+                    className="px-2 py-1 rounded-full border border-gray-600 flex justify-center items-center gap-2"
+                  >
+                    <span className="text-center text-black text-xs font-medium font-sans capitalize">
+                      {skill.skill_name}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <span className="text-gray-500 text-sm font-sans">-</span>
+              )}
+              {profile_skills.length > 3 && (
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="px-2 py-1 rounded-full border border-gray-600 flex justify-center items-center gap-2 cursor-pointer hover:bg-gray-100 transition-colors">
+                        <span className="text-center text-slate-700 text-xs font-medium font-sans capitalize">
+                          +{profile_skills.length - 3}
+                        </span>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent className="bg-white border">
+                      <div className="flex flex-col gap-1 p-1">
+                        {profile_skills.slice(3).map((skill, index) => (
+                          <span
+                            key={index}
+                            className="text-xs text-gray-700 capitalize"
+                          >
+                            • {skill.skill_name}
                           </span>
                         ))}
                       </div>

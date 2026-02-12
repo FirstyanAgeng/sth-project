@@ -1,7 +1,7 @@
-# Payment Flow Context - TechSmartHire Platform
+# Payment Flow Context - SmartTechHire Platform
 
 ## Overview
-This document provides comprehensive context about the assessment payment functionality in the TechSmartHire platform. The payment system integrates with Razorpay and supports multiple package tiers for candidate assessments.
+This document provides comprehensive context about the assessment payment functionality in the SmartTechHire platform. The payment system integrates with Razorpay and supports multiple package tiers for candidate assessments.
 
 ---
 
@@ -225,7 +225,7 @@ const options = {
   amount: orderData.amount,  // in paise (₹499 = 49900)
   currency: orderData.currency,  // "INR" or "USD"
   order_id: orderData.razorpay_order_id,
-  name: "TechSmartHire",
+  name: "SmartTechHire",
   description: "Package - Assessment Title",
   prefill: {
     email: user.email,
@@ -516,7 +516,7 @@ type OnPackagePurchaseReady = (
 NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxxx  # Public key for frontend
 
 # API Base URL
-NEXT_PUBLIC_API_BASE_URL=https://api.techsmarthire.com
+NEXT_PUBLIC_API_BASE_URL=https://api.smarttechhire.com
 ```
 
 ---
@@ -641,4 +641,4 @@ For payment-related issues:
 
 **Last Updated**: January 30, 2026
 **Version**: 1.0
-**Maintained By**: TechSmartHire Frontend Team
+**Maintained By**: SmartTechHire Frontend Team

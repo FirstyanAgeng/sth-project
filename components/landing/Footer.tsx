@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Logo from "@/components/logo";
 
 const Footer = () => {
   return (
@@ -16,12 +16,7 @@ const Footer = () => {
         >
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Image
-              src="/Logo.svg"
-              alt="techSmartHire Logo"
-              width={150}
-              height={150}
-            />
+            <Logo className="h-8 w-auto max-w-[150px]" />
           </div>
 
           {/* Status */}
@@ -34,7 +29,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <p className="text-sm text-subtle">
-            © {new Date().getFullYear()} techSmartHire. All rights reserved.
+            © {new Date().getFullYear()} SmartTechHire. All rights reserved.
           </p>
         </motion.div>
       </div>

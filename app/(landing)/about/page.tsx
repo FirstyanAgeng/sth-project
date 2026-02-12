@@ -19,7 +19,7 @@ export default function AboutUs() {
 
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              About TechSmartHire
+              About SmartTechHire
             </h1>
             <p className="text-xl md:text-2xl text-primary-100 leading-relaxed">
               From Empowering Learners to Empowering Careers
@@ -38,7 +38,7 @@ export default function AboutUs() {
               <div className="relative aspect-square max-w-sm mx-auto rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                   src="/pp.jpeg"
-                  alt="Founder - TechSmartHire"
+                  alt="Founder - SmartTechHire"
                   fill
                   className="object-cover"
                   priority
@@ -201,7 +201,7 @@ export default function AboutUs() {
             </div>
 
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Why I Built TechSmartHire
+              Why I Built SmartTechHire
             </h2>
 
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
@@ -214,7 +214,7 @@ export default function AboutUs() {
                 "Skills should speak louder than resumes."
               </p>
               <p className="text-gray-700 text-lg">
-                TechSmartHire was born from this belief.
+                SmartTechHire was born from this belief.
               </p>
             </div>
 
@@ -233,7 +233,7 @@ export default function AboutUs() {
           </div>
         </div>
 
-        {/* What TechSmartHire Solves */}
+        {/* What SmartTechHire Solves */}
         <div className="mb-16">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-semibold mb-4">
@@ -244,7 +244,7 @@ export default function AboutUs() {
               Our Solution
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              What TechSmartHire Solves
+              What SmartTechHire Solves
             </h2>
           </div>
 
@@ -379,7 +379,7 @@ export default function AboutUs() {
             </h2>
 
             <p className="text-xl text-primary-100 mb-8">
-              TechSmartHire creates a trust-based hiring ecosystem:
+              SmartTechHire creates a trust-based hiring ecosystem:
             </p>
 
             <div className="grid md:grid-cols-3 gap-6 mb-8">
@@ -471,7 +471,7 @@ export default function AboutUs() {
             </div>
 
             <p className="text-lg text-gray-700 mt-8 text-center">
-              TechSmartHire is my step toward building that future—for learners,
+              SmartTechHire is my step toward building that future—for learners,
               recruiters, and the tech ecosystem as a whole.
             </p>
           </div>
@@ -494,7 +494,7 @@ export default function AboutUs() {
 
             <p className="text-lg text-gray-300 leading-relaxed mb-6">
               As someone whose reputation is built on trust, education, and
-              results, I treat TechSmartHire not just as a product—but as a{" "}
+              results, I treat SmartTechHire not just as a product—but as a{" "}
               <strong className="text-white">responsibility.</strong>
             </p>
 
@@ -519,7 +519,7 @@ export default function AboutUs() {
             className="w-16 h-16 mx-auto mb-6 opacity-80"
           />
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Welcome to TechSmartHire
+            Welcome to SmartTechHire
           </h2>
           <p className="text-2xl md:text-3xl font-semibold text-primary-100 mb-8">
             Where skills speak louder than resumes.

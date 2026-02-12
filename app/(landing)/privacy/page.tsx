@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
               1. Introduction
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              At TechSmartHire, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, store, and protect your data when you use our platform and services.
+              At SmartTechHire, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, store, and protect your data when you use our platform and services.
             </p>
           </section>
 
@@ -183,7 +183,7 @@ export default function PrivacyPolicy() {
               <li><strong>Profile Visibility:</strong> Control who can see your assessment scores</li>
             </ul>
             <p className="text-gray-700 leading-relaxed mt-3">
-              To exercise any of these rights, please contact us at info@techsmarthire.com
+              To exercise any of these rights, please contact us at info@smarttechhire.com
             </p>
           </section>
 
@@ -256,7 +256,7 @@ export default function PrivacyPolicy() {
             <div className="space-y-2 text-gray-700">
               <p className="flex items-center gap-2">
                 <Icon icon="mdi:email-outline" className="w-5 h-5 text-primary-600" />
-                <span>info@techsmarthire.com</span>
+                <span>info@smarttechhire.com</span>
               </p>
               <p className="flex items-start gap-2">
                 <Icon icon="mdi:map-marker-outline" className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />

@@ -116,7 +116,7 @@ export default function AdditionalDetailsForm({
             onClick={() => handleOpenChange(true)}
             disabled={additionalDetailsStatus === "SUBMITTED"}
           >
-            Additional Details
+            Submit Additional Details
             <Icon icon="mdi:arrow-top-right" className="w-4.5 h-4.5" />
           </Button>
         </DialogTrigger>
@@ -255,13 +255,13 @@ export default function AdditionalDetailsForm({
                     if (response.success) {
                       toast.success(
                         response.message ||
-                          "Additional details submitted successfully",
+                          "Additional details submitted successfully"
                       );
                       router.refresh();
                     } else {
                       toast.error(
                         response.message ||
-                          "Error submitting additional details",
+                          "Error submitting additional details"
                       );
                     }
                   });

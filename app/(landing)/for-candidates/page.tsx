@@ -7,7 +7,7 @@ import HowItWorksSection from "@/components/candidates/how-it-works-section";
 import FinalCTASection from "@/components/candidates/final-cta-section";
 
 export const metadata: Metadata = {
-  title: "For Candidates | TechSmartHire - Get Hired for Your Skills",
+  title: "For Candidates | SmartTechHire - Get Hired for Your Skills",
   description:
     "Show what you actually know. Let recruiters find you based on real skill scores, not keywords. Join 10,000+ candidates getting hired for their skills.",
 };

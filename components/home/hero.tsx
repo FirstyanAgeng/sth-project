@@ -46,7 +46,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg md:text-xl text-subtle mb-12 max-w-2xl mx-auto leading-relaxed"
         >
-          Stop guessing with resumes. TechSmartHire connects candidates and
+          Stop guessing with resumes. SmartTechHire connects candidates and
           recruiters using verified skill assessments and AI-driven matching.
         </motion.p>
 

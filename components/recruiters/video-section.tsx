@@ -15,7 +15,7 @@ const VideoSection = () => {
         <>
           See How Recruiters Hire Smarter
           <br />
-          <span className="gradient-text">with TechSmartHire</span>
+          <span className="gradient-text">with SmartTechHire</span>
         </>
       }
       subtitle="Discover our platform's powerful features for finding pre-verified candidates"

@@ -40,7 +40,7 @@ export default function AuthForm() {
       {/* Beta Notice Banner */}
       <div className="w-full bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4">
         <p className="text-amber-800 font-semibold text-sm text-center">
-          🚧 TechSmartHire is currently in Beta
+          🚧 SmartTechHire is currently in Beta
         </p>
         <p className="text-amber-700 text-xs text-center mt-1">
           We&apos;re rolling out features in phases. Join our programs now and

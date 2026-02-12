@@ -97,7 +97,7 @@ export default function RequestedAssessmentDetailsDialog({
                 Assessment Creation Preference
               </p>
               <p className="font-medium leading-normal text-black text-base text-center">
-                {assessmentCreationPreference === "Recruiter Create" && "Recruiter will create their own questions" || assessmentCreationPreference === "Collaborate" && "Collaborate with TechSmartHire for creation" || "-"}
+                {assessmentCreationPreference === "Recruiter Create" && "Recruiter will create their own questions" || assessmentCreationPreference === "Collaborate" && "Collaborate with SmartTechHire for creation" || "-"}
               </p>
             </div>
           </div>
