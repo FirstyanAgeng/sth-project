@@ -1,3 +1,5 @@
+"use client";
+
 import AuthForm from "@/components/authentication/auth-form";
 
 export const dynamic = "force-dynamic";

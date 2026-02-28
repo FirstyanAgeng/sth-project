@@ -120,7 +120,7 @@ export default function EmailForm({ role }: EmailFormProps) {
       .then((response) => {
         if (response.success) {
           toast.success(
-            response.message || "OTP sent successfully to your email"
+            response.message || "OTP sent successfully to your email",
           );
           setStep("otp");
           setTimer(59);
@@ -142,7 +142,7 @@ export default function EmailForm({ role }: EmailFormProps) {
       .then((response) => {
         if (response.success) {
           toast.success(
-            response.message || "OTP sent successfully to your email"
+            response.message || "OTP sent successfully to your email",
           );
           setTimer(59);
           setCanResend(false);
@@ -196,42 +196,60 @@ export default function EmailForm({ role }: EmailFormProps) {
       // Send ID token to backend for verification
       const response = await googleCallback({ id_token: idToken, role: role });
 
-      if (response.data?.error) {
-        toast.error(response.data.error);
+      // Debug: log response to see structure
+      console.log("Google callback response:", response);
+
+      if (response.data?.error || response.error) {
+        toast.error(response.data?.error || response.error);
         setIsGoogleLoading(false);
         return;
       }
 
+      // Check for token in multiple possible locations
+      const backendToken = response.token || response.data?.token;
+      const userData = response.user_data || response.data?.user_data || response.user;
+
       // Store backend token
-      if (response.token) {
-        setAxiosToken(response.token);
-        // setCookie("token", response.data.token);
-        setCookie("user_role", role);
-        setCookie("user_data", JSON.stringify(response.user_data));
-        setCookie("user_email", user.email);
-        setCookie("token", response.token);
-      }
-
-      // Create NextAuth session with Firebase user data
-      await signIn("credentials", {
-        callbackUrl: "/dashboard",
-        idToken: idToken,
-        email: user.email,
-        name: user.displayName,
-        role: role,
-        backendData: response.data,
-        redirect: false,
-      });
-
-      // Handle redirect based on registration status
-      if (response?.token) {
-        if (role === "CANDIDATE") {
-          router.replace("/dashboard");
-        } else if (role === "RECRUITER") {
-          router.replace("/dashboard");
-        } else {
-          router.replace("/");
+      if (backendToken) {
+        setAxiosToken(backendToken);
+        // Set cookies with path "/" to ensure they're available site-wide
+        setCookie("token", backendToken, { path: "/" });
+        setCookie("user_role", role, { path: "/" });
+        if (userData) {
+          setCookie("user_data", JSON.stringify(userData), { path: "/" });
         }
+        setCookie("user_email", user.email || "", { path: "/" });
+
+        // Small delay to ensure cookies are persisted before navigation
+        await new Promise((resolve) => setTimeout(resolve, 100));
+
+        // Create NextAuth session with Firebase user data
+        const signInResult = await signIn("firebase-google", {
+          idToken: idToken,
+          email: user.email || "",
+          name: user.displayName || "",
+          role: role,
+          backendData: JSON.stringify(response || {}),
+          redirect: false,
+        });
+
+        if (signInResult?.error) {
+          console.error("NextAuth signIn error:", signInResult.error);
+          toast.error("Failed to create session");
+          setIsGoogleLoading(false);
+          return;
+        }
+
+        // Hard navigation to ensure cookies are sent with request
+        window.location.href = "/dashboard";
+        return;
+      } else {
+        // Show more detail about what was received
+        console.error("No token in response:", response);
+        toast.error(
+          `Authentication failed - no token received. Response keys: ${Object.keys(response || {}).join(", ")}`
+        );
+        setIsGoogleLoading(false);
       }
     } catch (error) {
       console.error("Google sign-in error:", error);
