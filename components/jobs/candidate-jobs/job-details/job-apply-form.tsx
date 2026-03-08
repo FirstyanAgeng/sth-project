@@ -159,8 +159,8 @@ export default function JobApplyForm({
       };
       toast.error(
         axiosError.response?.data?.message ||
-          axiosError.message ||
-          "Failed to submit application",
+        axiosError.message ||
+        "Failed to submit application",
       );
     } finally {
       setIsSubmitting(false);
@@ -199,7 +199,7 @@ export default function JobApplyForm({
     return rows;
   };
 
-  const { inputFields, textareaFields } = customFields
+  const { inputFields, textareaFields } = customFields?.length
     ? separateFieldsByType(customFields)
     : { inputFields: [], textareaFields: [] };
   const inputFieldRows = groupInputFieldsIntoRows(inputFields);
@@ -302,11 +302,10 @@ export default function JobApplyForm({
                         onChange={(e) =>
                           handleInputChange(fieldId, e.target.value)
                         }
-                        className={`h-8 bg-white border-gray-200 ${
-                          hasError
-                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50"
-                            : ""
-                        }`}
+                        className={`h-8 bg-white border-gray-200 ${hasError
+                          ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50"
+                          : ""
+                          }`}
                       />
                       {hasError && (
                         <p className="text-sm text-red-500 mt-0.5">
@@ -344,11 +343,10 @@ export default function JobApplyForm({
                     value={formData[fieldId] || ""}
                     onChange={(e) => handleInputChange(fieldId, e.target.value)}
                     maxLength={500}
-                    className={`min-h-[99px] resize-none ${
-                      hasError
-                        ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50"
-                        : "border-gray-200"
-                    }`}
+                    className={`min-h-[99px] resize-none ${hasError
+                      ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50"
+                      : "border-gray-200"
+                      }`}
                   />
                   <span className="absolute -bottom-5 right-0 text-xs text-gray-600">
                     {charCount} / 500

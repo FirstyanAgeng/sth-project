@@ -83,7 +83,7 @@ export default async function CandidateJobDetails({
           ) : (
             <JobApplyForm
               isAssessmentNotCompleted={isAssessmentNotCompleted}
-              customFields={customFields}
+              customFields={customFields ?? []}
               jobId={job.slug}
               customFieldsStatus={job.customFieldsStatus}
             />
